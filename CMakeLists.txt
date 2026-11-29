@@ -26,7 +26,7 @@ add_executable(devicetree.resource
 
 bin_to_header(devicetree.resource)
 
-target_compile_options(devicetree.resource PRIVATE -Os -m68040 -msmall-code -fomit-frame-pointer)
+target_compile_options(devicetree.resource PRIVATE -Os -m68040 -msmall-code -fomit-frame-pointer -ffreestanding)
 target_compile_definitions(devicetree.resource PRIVATE VERSION_STRING="${VERSTRING}")
 target_include_directories(devicetree.resource PRIVATE include)
 target_link_options(devicetree.resource PRIVATE -ffreestanding -nostdlib -nostartfiles -s -Wl,-e_rom_start -Wl,-T${CMAKE_CURRENT_SOURCE_DIR}/ldscript.lds)
